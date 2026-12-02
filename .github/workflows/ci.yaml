@@ -9,7 +9,7 @@ jobs:
   prettier:
     runs-on: ubuntu-slim
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
       - run: npm install --global prettier@3.7.4
       - run: npx prettier --write .
       - run: git diff --exit-code
@@ -17,14 +17,14 @@ jobs:
   buildifier:
     runs-on: ubuntu-slim
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
       - run: wget --output-document=buildifier https://github.com/bazelbuild/buildtools/releases/download/v8.2.1/buildifier-linux-amd64 && sudo chmod +x buildifier
       - run: ./buildifier -lint warn -warnings all -mode diff $(find . -type f -iname "*.bazel")
 
   clang-format:
     runs-on: ubuntu-slim
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7.0.1
       - run: sudo apt-get update && sudo apt-get install --assume-yes --no-install-recommends clang-format-18
       - run: find . -name "*.h" -o -name "*.cpp" | xargs clang-format-18 -style=file -i
       - run: git diff --exit-code
@@ -53,7 +53,7 @@ jobs:
     name: cmake-${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
       # Oldest supported CMake version.
       - run: pipx install cmake==3.20.2 && cmake --version
         if: ${{ matrix.ancient-cmake }}
@@ -94,7 +94,7 @@ jobs:
     name: bazel-${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
       - run: echo "CC=${{ matrix.cc }}" >>$GITHUB_ENV && echo "CXX=${{ matrix.cxx }}" >>$GITHUB_ENV
         if: ${{ matrix.cc != '' }}
 
