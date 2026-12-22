@@ -55,7 +55,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       # Oldest supported CMake version.
-      - run: pipx install cmake==3.20.2 && cmake --version
+      - run: pipx install cmake==3.23.3 && cmake --version
         if: ${{ matrix.ancient-cmake }}
       - run: pipx install cmake==4.2.1 && cmake --version
         if: ${{ ! matrix.ancient-cmake }}
