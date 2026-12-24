@@ -14,12 +14,12 @@ cc_library(
     visibility = ["//visibility:public"],
 )
 
-cc_test(
-    name = "ing_test",
-    srcs = glob(["*_test.cpp"]),
+[cc_test(
+    name = src.removesuffix(".cpp"),
+    size = "small",
+    srcs = [src],
     deps = [
         ":ing",
-        "@catch2",
-        "@catch2//:catch2_main",
+        "@hastur//etest",
     ],
-)
+) for src in glob(["*_test.cpp"])]

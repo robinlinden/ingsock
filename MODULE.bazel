@@ -1,5 +1,22 @@
 module(name = "ingsock")
 
-bazel_dep(name = "catch2", version = "3.11.0")  # BSL-1.0
 bazel_dep(name = "platforms", version = "1.0.0")  # Apache-2.0
 bazel_dep(name = "rules_cc", version = "0.2.16")  # Apache-2.0
+
+HASTUR_VERSION = "efc0b8aa0e225847f706a743b5027563d586de19"
+
+bazel_dep(name = "hastur")
+archive_override(
+    module_name = "hastur",
+    integrity = "sha256-qS0lsZlAlqpGHLDmI9f527cn3VHRGovrFNblU/BmTXg=",
+    # TODO(robinlinden): Make depending on Hastur easier.
+    patch_cmds = [
+        """cat <<EOF >MODULE.bazel
+module(name = "hastur")
+bazel_dep(name = "rules_cc", version = "0.2.16")
+bazel_dep(name = "rules_shell", version = "0.10.0")
+EOF""",
+    ],
+    strip_prefix = "hastur-%s" % HASTUR_VERSION,
+    url = "https://github.com/robinlinden/hastur/archive/%s.tar.gz" % HASTUR_VERSION,
+)
