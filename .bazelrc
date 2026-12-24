@@ -11,6 +11,13 @@ test --test_verbose_timeout_warnings
 # Compiler configuration
 # =========================================================
 
+# Include 3rd-party headers w/ <> instead of "".
+# We have to do some of this manually  as Bazel doesn't add the required flags
+# on its own and just fails to build things (when using MSVC).
+# `cl : Command line warning D9007 : '/external:I' requires '/external:W'; option ignored`
+build:windows --copt='-external:W0'
+build --features=external_include_paths
+
 build --features=layering_check
 
 build:linux --cxxopt=-std=c++23
